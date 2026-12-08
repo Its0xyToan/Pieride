@@ -6,11 +6,17 @@
 // de chaque fichier le télécharge ; dessous, le dossier où il est rangé.
 import {
   AlertTriangle,
+  Archive,
   ArrowDown,
+  Code,
   ExternalLink,
   Folder,
+  Font,
+  Gallery,
+  Grid,
   Link,
   Paper,
+  Play,
 } from "@getpapillon/papicons";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -37,6 +43,53 @@ const siteOf = (url: string) => {
 const typeOf = (name: string) => {
   const dot = name.lastIndexOf(".");
   return dot > 0 ? name.slice(dot + 1).toUpperCase() : undefined;
+};
+
+const fileKind = (name: string) => {
+  const extension = name.split(".").pop()?.toLocaleLowerCase();
+  if (["doc", "docx", "odt", "rtf", "txt"].includes(extension ?? "")) {
+    return "word";
+  }
+  if (["xls", "xlsx", "ods", "csv"].includes(extension ?? "")) {
+    return "spreadsheet";
+  }
+  if (["ppt", "pptx", "odp"].includes(extension ?? "")) {
+    return "presentation";
+  }
+  if (["jpg", "jpeg", "png", "gif", "webp", "svg"].includes(extension ?? "")) {
+    return "image";
+  }
+  if (
+    ["html", "htm", "js", "ts", "css", "json", "xml"].includes(extension ?? "")
+  ) {
+    return "code";
+  }
+  if (["zip", "rar", "7z", "tar", "gz"].includes(extension ?? "")) {
+    return "archive";
+  }
+  return "file";
+};
+
+const iconOf = (attachment: Attachment) => {
+  if (attachment.kind === "link") {
+    return Link;
+  }
+  switch (fileKind(attachment.name)) {
+    case "word":
+      return Font;
+    case "spreadsheet":
+      return Grid;
+    case "presentation":
+      return Play;
+    case "image":
+      return Gallery;
+    case "code":
+      return Code;
+    case "archive":
+      return Archive;
+    default:
+      return Paper;
+  }
 };
 
 export function AttachmentList({
@@ -93,13 +146,17 @@ export function AttachmentList({
   const icon = (attachment: Attachment) => {
     const file = saved?.get(attachment.url);
     const missing = file !== undefined && !file.location;
+    const Icon = iconOf(attachment);
     return (
       <span
         className={styles.icon}
+        data-type={
+          attachment.kind === "link" ? "link" : fileKind(attachment.name)
+        }
         data-missing={missing || undefined}
         aria-hidden="true"
       >
-        {attachment.kind === "link" ? <Link size={18} /> : <Paper size={18} />}
+        <Icon size={18} />
         {missing && (
           <span className={styles.warning}>
             <AlertTriangle size={12} />

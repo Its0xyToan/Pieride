@@ -13,6 +13,32 @@
     color: var(--color-warning);
     background: var(--color-warning-bg);
   }
+  &[data-type="link"],
+  &[data-type="word"] {
+    color: var(--color-accent-text);
+    background: var(--color-accent-soft);
+  }
+
+  &[data-type="spreadsheet"] {
+    color: var(--color-success);
+    background: var(--color-success-bg);
+  }
+
+  &[data-type="presentation"],
+  &[data-type="image"] {
+    color: var(--color-info);
+    background: var(--color-accent-soft);
+  }
+
+  &[data-type="code"] {
+    color: var(--color-warning);
+    background: var(--color-warning-bg);
+  }
+
+  &[data-type="archive"] {
+    color: var(--color-text-2);
+    background: var(--color-fill);
+  }
 }
 
 .warning {
